@@ -166,35 +166,34 @@
     }
 
     function cycle() {
-  /*
-  1) Create the `cycle()` function.
-     a) Stop the function if `running` is false.
-     b) Call the red light function first.
-     c) After red, call the green light function.
-     d) After green, call the yellow light function.
-     e) Repeat the cycle again.
-  */
+ if (!running) return;
+ showred(function() {
+  showgreen(function() {
+    showyellow(function() {
+      cycle();
+    })
+  })
+ })
+
+
 }
 
 function startLight() {
-  /*
-  2) Create the `startLight()` function.
-     a) Set `running` to true.
-     b) Disable the Start button.
-     c) Enable the Stop button.
-     d) Start the traffic light cycle.
-  */
+ running = true;
+ document.getElementById("btn-start").disabled = true;
+ document.getElementById("btn-stop").disabled = false;
+ cycle();
 }
 
 function stopLight() {
-  /*
-  3) Create the `stopLight()` function.
-     a) Set `running` to false.
-     b) Clear the active timer using `clearTimeout()`.
-     c) Turn off the light.
-  */
+  running = false;
+  clearTimeout(timer);
+  setLight(" ");
+
 
   document.getElementById("msg").textContent = "⏹️ Stopped";
+  document.getElementById("btn-start").textContent = false;
+  document.getElementById("btn-stop").textContent = true;
 
   /*
      d) Show the stopped message.
