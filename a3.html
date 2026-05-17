@@ -139,28 +139,26 @@
     let total  = 0;
 
 function flipCoin() {
-  /*
-  1) Get the button and coin elements from the webpage.
-     a) Store the Flip button in `btn`.
-     b) Store the coin element in `coin`.
-
-  2) Disable the button while the coin is flipping.
-  */
+  let btn = document.getElementById("flip-btn");
+  let coin = document.getElementB("coin");
+  btn.disabled = true;
 
   document.getElementById("result").textContent = "⏳ Flipping...";
 
-  /*
-  3) Reset the coin animation.
-     a) Set the coin class back to `coin`.
-     b) Use `offsetWidth` to restart the animation.
-
-  4) Create a Promise for the coin flip.
-     a) Use `setTimeout()` to delay the result.
-     b) Use `Math.random()` to randomly choose heads or tails.
-     c) Resolve the Promise if the result is heads.
-     d) Reject the Promise if the result is tails.
-  */
-
+ coin.className = "coin";
+ void coin.offsetWidth;
+ let flip = new promise(function( resolve, reject){
+  setTimeout(function(){
+    let isHeads = Math.random() < 0.5;
+    coin.className = "coin" + ( isheads / "heads" : "tails");
+    if (isHeads){
+      resolve( "HEADS- You Win!");
+    }
+    else( 
+      reject("TAILS - You Lose!")
+    )
+  },900);
+ })
        // .then() runs when the Promise resolves (win)
       flip.then(function(message) {
         wins++;
